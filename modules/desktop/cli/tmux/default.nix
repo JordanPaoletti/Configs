@@ -15,9 +15,17 @@ let
     ];
     text = builtins.readFile ./window-picker.sh;
   };
+  tmux-last-window = pkgs.writeShellApplication {
+    name = "tmux-last-window";
+    runtimeInputs = [ config.programs.tmux.package ];
+    text = builtins.readFile ./last-window.sh;
+  };
 in
 {
-  home.packages = [ tmux-window-picker ];
+  home.packages = [
+    tmux-window-picker
+    tmux-last-window
+  ];
 
   xdg.configFile."tmux/user.conf".source =
     config.lib.file.mkFlakeSymlink ../../../../dotfiles/.tmux.conf;
@@ -73,6 +81,9 @@ in
       )\""
 
       bind-key f run-shell -b "${lib.getExe tmux-window-picker}"
+
+      run-shell "${lib.getExe tmux-last-window} init"
+      bind-key p run-shell "${lib.getExe tmux-last-window}"
 
       set -g detach-on-destroy off # don't exit from tmux when closing a session
 
