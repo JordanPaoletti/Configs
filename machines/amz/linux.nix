@@ -25,6 +25,11 @@
       export COLORTERM=truecolor
     '';
 
+    # Non-interactive login shells (`ssh host 'zsh -lc ...'`) skip .zshrc and need nix on PATH.
+    profileExtra = ''
+      source ~/.nix-profile/etc/profile.d/nix.sh
+    '';
+
     initContent = ''
       source ~/.brazil_completion/zsh_completion
       source ~/.nix-profile/etc/profile.d/nix.sh
