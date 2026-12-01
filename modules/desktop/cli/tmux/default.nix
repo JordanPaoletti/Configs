@@ -83,7 +83,7 @@ in
       bind-key f run-shell -b "${lib.getExe tmux-window-picker}"
 
       run-shell "${lib.getExe tmux-last-window} init"
-      bind-key p run-shell "${lib.getExe tmux-last-window}"
+      bind-key P run-shell "${lib.getExe tmux-last-window}"
 
       set -g detach-on-destroy off # don't exit from tmux when closing a session
 

@@ -19,7 +19,7 @@ Prefix is `CTRL-V`.
 * `prefix f` - fuzzy-find a window in any session and jump to it (most recently used first)
   * `CTRL-X` - kill the selected window
   * `CTRL-R` - rename the selected window
-* `prefix p` - jump to the last window, across sessions (replaces default `previous-window`)
+* `prefix P` - jump to the last window, across sessions
 
 ## zsh
 
