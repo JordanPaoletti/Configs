@@ -48,7 +48,8 @@ return {
 			backends = { "lsp", "treesitter", "markdown" },
 		},
 		dependencies = {
-			"nvim-treesitter/nvim-treesitter",
+			-- nvim-treesitter is not needed: aerial's treesitter backend uses
+			-- the builtin vim.treesitter API and ships its own queries.
 			"nvim-tree/nvim-web-devicons",
 		},
 		keys = {

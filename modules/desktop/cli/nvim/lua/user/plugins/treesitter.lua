@@ -1,15 +1,34 @@
 -- Treesitter config for Neovim 0.12+
--- Highlighting and indent are built-in; nvim-treesitter plugin is no longer needed.
--- We only use the companion plugins (textobjects, context) as standalone.
+-- Highlighting and folds are built into Neovim. Indentation is not, so the
+-- nvim-treesitter (main branch) indentexpr is used for it. Parsers and queries
+-- are provided by nix (see ../../../default.nix), not installed by the plugin.
 
--- Auto-start treesitter highlighting for all filetypes
 vim.api.nvim_create_autocmd("FileType", {
 	callback = function(args)
-		pcall(vim.treesitter.start, args.buf)
+		-- Auto-start treesitter highlighting for all filetypes
+		if not pcall(vim.treesitter.start, args.buf) then
+			return
+		end
+
+		-- Use treesitter indentation for filetypes that have an indents query
+		-- but no indent script of their own (e.g. nix). Without an indentexpr,
+		-- 'smartindent' applies and strips the indent from lines starting
+		-- with '#'. Filetypes with an existing indent script keep it.
+		local lang = vim.treesitter.language.get_lang(vim.bo[args.buf].filetype)
+		if vim.bo[args.buf].indentexpr == "" and lang and vim.treesitter.query.get(lang, "indents") then
+			vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+		end
 	end,
 })
 
 return {
+	{
+		-- Only used for its indentexpr. Must be the main branch: master is
+		-- frozen and incompatible with Neovim 0.12.
+		"nvim-treesitter/nvim-treesitter",
+		branch = "main",
+		lazy = false,
+	},
 	{
 		"nvim-treesitter/nvim-treesitter-textobjects",
 		branch = "main", -- new rewrite; required for the move/select/swap submodule API used below
