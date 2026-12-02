@@ -120,6 +120,16 @@
     ];
   };
 
+  # Enable SSH
+  services.openssh = {
+    enable = true;
+    settings = {
+      # Only enable during setup (i.e. don't commit/push)
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+    };
+  };
+
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;
