@@ -6,3 +6,7 @@ vim.keymap.set("n", "<leader>dv",
 vim.keymap.set("n", "<leader>df",
     "<cmd>DiffviewOpen<cr>",
     { desc = "Open diffview" })
+
+vim.keymap.set("n", "<leader>dd",
+    ":DiffviewOpen HEAD~",
+    { desc = "Open diffview" })
