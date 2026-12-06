@@ -87,6 +87,16 @@
   # shebang script compatability  
   services.envfs.enable = true;
 
+  # Headless laptop: turn the panel backlight off at boot. Ordered after
+  # systemd-backlight so its brightness restore doesn't override this.
+  systemd.services.backlight-off = {
+    description = "Turn off laptop backlight";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "systemd-backlight@backlight:intel_backlight.service" ];
+    serviceConfig.Type = "oneshot";
+    script = "echo 0 > /sys/class/backlight/intel_backlight/brightness";
+  };
+
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
   # networking.firewall.allowedUDPPorts = [ ... ];
