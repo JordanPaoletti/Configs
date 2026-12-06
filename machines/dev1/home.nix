@@ -25,6 +25,22 @@
   # optional modules
   myAi.enable = true;
 
+  # SSH client: use the non-default-named github key and load keys into
+  # the system ssh-agent (programs.ssh.startAgent) on first use.
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false;
+    settings = {
+      "*" = {
+        AddKeysToAgent = "yes";
+      };
+      "github.com" = {
+        IdentityFile = "~/.ssh/gh";
+        IdentitiesOnly = true;
+      };
+    };
+  };
+
   # Setup Direnv
   programs.direnv = {
     enable = true;
