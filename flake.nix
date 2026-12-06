@@ -54,6 +54,13 @@
           ];
         };
 
+        dev1 = nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          modules = [
+            ./machines/dev1/configuration.nix
+          ];
+        };
+
         xps13 = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
           modules = [
@@ -102,6 +109,13 @@
           pkgs = pkgsSource "x86_64-linux";
           modules = [
             ./machines/xps15/home.nix
+            catppuccin.homeModules.catppuccin
+          ];
+        };
+        "jordan@dev1" = home-manager.lib.homeManagerConfiguration {
+          pkgs = pkgsSource "x86_64-linux";
+          modules = [
+            ./machines/dev1/home.nix
             catppuccin.homeModules.catppuccin
           ];
         };
