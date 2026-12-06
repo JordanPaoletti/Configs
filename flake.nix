@@ -47,24 +47,10 @@
           ];
         };
 
-        xps15 = nixpkgs.lib.nixosSystem {
-          system = "x86_64-linux";
-          modules = [
-            ./machines/xps15/configuration.nix
-          ];
-        };
-
         dev1 = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
           modules = [
             ./machines/dev1/configuration.nix
-          ];
-        };
-
-        xps13 = nixpkgs.lib.nixosSystem {
-          system = "x86_64-linux";
-          modules = [
-            ./machines/xps13/configuration.nix
           ];
         };
 
@@ -102,13 +88,6 @@
           pkgs = pkgsSource "x86_64-linux";
           modules = [
             ./machines/dev-pc/home.nix
-            catppuccin.homeModules.catppuccin
-          ];
-        };
-        "jordan@xps15" = home-manager.lib.homeManagerConfiguration {
-          pkgs = pkgsSource "x86_64-linux";
-          modules = [
-            ./machines/xps15/home.nix
             catppuccin.homeModules.catppuccin
           ];
         };
