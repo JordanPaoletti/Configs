@@ -14,7 +14,10 @@
   # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
   home.stateVersion = "23.05";
 
-  home.sessionVariables = { };
+  home.sessionVariables = {
+    # Docker API clients use the rootless podman socket
+    DOCKER_HOST = "unix://$XDG_RUNTIME_DIR/podman/podman.sock";
+  };
 
   # Nicely reload system units when changing configs
   systemd.user.startServices = "sd-switch";

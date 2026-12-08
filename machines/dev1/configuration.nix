@@ -80,11 +80,25 @@
   programs.ssh.startAgent = true;
 
    environment.systemPackages = with pkgs; [
-     vim 
+     vim
      git
+     docker-compose # `docker compose` / `podman compose` provider
    ];
 
-  # shebang script compatability  
+  # Rootless podman with a Docker-compatible API socket (DOCKER_HOST set in home.nix)
+  virtualisation.containers.enable = true;
+  virtualisation.podman = {
+    enable = true;
+    dockerCompat = true;
+    defaultNetwork.settings.dns_enabled = true; # compose service name resolution
+    autoPrune = {
+      enable = true;
+      dates = "weekly";
+    };
+  };
+  systemd.user.sockets.podman.wantedBy = [ "sockets.target" ];
+
+  # shebang script compatability
   services.envfs.enable = true;
 
   # Headless laptop: turn the panel backlight off at boot. Ordered after
