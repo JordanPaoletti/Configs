@@ -5,10 +5,10 @@
 { config, pkgs, ... }:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-    ];
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+  ];
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
@@ -55,7 +55,10 @@
   users.users."jordan" = {
     isNormalUser = true;
     description = "jordan";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
     shell = pkgs.zsh;
     packages = with pkgs; [
       home-manager
@@ -79,11 +82,11 @@
 
   programs.ssh.startAgent = true;
 
-   environment.systemPackages = with pkgs; [
-     vim
-     git
-     docker-compose # `docker compose` / `podman compose` provider
-   ];
+  environment.systemPackages = with pkgs; [
+    vim
+    git
+    docker-compose # `docker compose` / `podman compose` provider
+  ];
 
   # Rootless podman with a Docker-compatible API socket (DOCKER_HOST set in home.nix)
   virtualisation.containers.enable = true;
@@ -118,6 +121,6 @@
   # networking.firewall.enable = false;
 
   # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
-  system.stateVersion = "26.11"; 
+  system.stateVersion = "26.11";
 
 }

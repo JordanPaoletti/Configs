@@ -42,7 +42,10 @@
     enable = true;
     settings = {
       gui.theme = {
-        activeBorderColor = [ "#cba6f7" "bold" ];
+        activeBorderColor = [
+          "#cba6f7"
+          "bold"
+        ];
         inactiveBorderColor = [ "#a6adc8" ];
         searchingActiveBorderColor = [ "#f9e2af" ];
         optionsTextColor = [ "#89b4fa" ];
