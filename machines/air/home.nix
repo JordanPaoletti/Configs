@@ -45,7 +45,23 @@
     # programming
     rustc
     cargo
+    clippy
+    rustfmt
+    rust-analyzer
+    cargo-watch
+    cargo-edit
+    cargo-deny
   ];
+
+  # rust-analyzer needs the std source, which nixpkgs ships separately
+  home.sessionVariables.RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
+
+  # Per-project dev shells (see dev-flakes/rust.nix): `echo "use flake" > .envrc`
+  programs.direnv = {
+    enable = true;
+    enableZshIntegration = true;
+    nix-direnv.enable = true;
+  };
 
   # Optional Modules
   myAi.enable = true;

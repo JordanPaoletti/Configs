@@ -27,6 +27,7 @@ return {
 				nixd = {},
                 clojure = {},
 				jedi_language_server = {},
+				rust_analyzer = {},
 			}
 
 			for server, settings in pairs(server_settings) do
