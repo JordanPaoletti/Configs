@@ -3,7 +3,7 @@
   imports = [
     ../../lib
     ./git.nix
-    ./zsh.nix
+    ./zsh
     ./nvim
     ./tmux
   ];

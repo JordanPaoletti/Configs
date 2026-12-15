@@ -56,6 +56,10 @@
 
       # easily invoke a shell with a package from nixpkgs
       function nshell () { nix shell nixpkgs#$1 }
+
+      for f in ${config.xdg.configHome}/zsh/functions/*.zsh(N); do
+        source "$f"
+      done
     '';
 
     envExtra = ''
@@ -112,4 +116,5 @@
     };
   };
 
+  xdg.configFile."zsh/functions".source = config.lib.file.mkFlakeSymlink ./functions;
 }
