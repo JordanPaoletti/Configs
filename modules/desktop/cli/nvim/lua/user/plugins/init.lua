@@ -111,7 +111,7 @@ return {
 						return npairs.esc("<c-e>") .. npairs.autopairs_cr()
 					end
 					return npairs.autopairs_cr()
-				end, { expr = true, noremap = true })
+				end, { expr = true, noremap = true, replace_keycodes = false })
 			end,
 		},
 		{
