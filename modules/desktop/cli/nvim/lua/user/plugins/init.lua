@@ -97,9 +97,22 @@ return {
 		{
 			"windwp/nvim-autopairs",
 			event = "InsertEnter",
-			config = true,
-			-- use opts = {} for passing setup options
-			-- this is equivalent to setup({}) function
+			config = function()
+				local npairs = require("nvim-autopairs")
+				npairs.setup({ map_cr = false })
+
+				-- Enter: accept the selected completion (no newline); otherwise
+				-- close the menu and fall through to autopairs' newline handling
+				vim.keymap.set("i", "<cr>", function()
+					if vim.fn.pumvisible() ~= 0 then
+						if vim.fn.complete_info({ "selected" }).selected ~= -1 then
+							return npairs.esc("<c-y>")
+						end
+						return npairs.esc("<c-e>") .. npairs.autopairs_cr()
+					end
+					return npairs.autopairs_cr()
+				end, { expr = true, noremap = true })
+			end,
 		},
 		{
 			"julienvincent/nvim-paredit",

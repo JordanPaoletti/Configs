@@ -13,12 +13,38 @@ return {
         },
         init = function()
             vim.g.coq_settings = {
+                -- off so COQ doesn't bind <tab>/<s-tab> to menu selection;
+                -- use <c-n>/<c-p> for that. The useful rest is re-added below,
+                -- and <cr> is handled by nvim-autopairs (plugins/init.lua).
+                keymap = { recommended = false },
                 clients = {
                     -- rank path completions above buffer words / snippets
                     paths = { weight_adjust = 2.0 },
                 },
             }
-            vim.keymap.set({'i','s'}, '<c-m>', function() vim.snippet.jump(1) end)
+
+            -- close the completion menu before these keys act (COQ "recommended" behaviour)
+            for _, key in ipairs({ '<esc>', '<c-c>', '<c-w>', '<c-u>', '<c-r>' }) do
+                vim.keymap.set('i', key, function()
+                    return (vim.fn.pumvisible() == 1 and '<c-e>' or '') .. key
+                end, { expr = true, noremap = true })
+            end
+
+            -- <tab> / <s-tab> jump through snippet placeholders, else behave normally
+            vim.keymap.set({ 'i', 's' }, '<tab>', function()
+                if vim.snippet.active({ direction = 1 }) then
+                    vim.schedule(function() vim.snippet.jump(1) end)
+                    return ''
+                end
+                return '<tab>'
+            end, { expr = true })
+            vim.keymap.set({ 'i', 's' }, '<s-tab>', function()
+                if vim.snippet.active({ direction = -1 }) then
+                    vim.schedule(function() vim.snippet.jump(-1) end)
+                    return ''
+                end
+                return '<s-tab>'
+            end, { expr = true })
         end,
 		config = function()
 			local server_settings = {
