@@ -18,6 +18,8 @@ return {
                 -- and <cr> is handled by nvim-autopairs (plugins/init.lua).
                 keymap = { recommended = false },
                 clients = {
+                    -- servers resolve auto-import edits lazily; 0.09s is too tight
+                    lsp = { resolve_timeout = 0.5 },
                     -- rank path completions above buffer words / snippets
                     paths = { weight_adjust = 2.0 },
                 },
@@ -57,7 +59,9 @@ return {
 			}
 
 			for server, settings in pairs(server_settings) do
-				vim.lsp.config(server, settings)
+				-- advertise COQ's capabilities (resolveSupport for additionalTextEdits,
+				-- needed for auto-import edits)
+				vim.lsp.config(server, require("coq").lsp_ensure_capabilities(settings))
 				vim.lsp.enable(server)
 			end
 		end,
