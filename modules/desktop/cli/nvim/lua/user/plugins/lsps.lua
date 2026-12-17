@@ -59,9 +59,7 @@ return {
 			}
 
 			for server, settings in pairs(server_settings) do
-				-- advertise COQ's capabilities (resolveSupport for additionalTextEdits,
-				-- needed for auto-import edits)
-				vim.lsp.config(server, require("coq").lsp_ensure_capabilities(settings))
+				vim.lsp.config(server, settings)
 				vim.lsp.enable(server)
 			end
 		end,
