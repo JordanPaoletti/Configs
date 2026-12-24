@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   imports = [
     ../../modules/desktop/cli
@@ -18,6 +18,10 @@
     # Docker API clients use the rootless podman socket
     DOCKER_HOST = "unix://$XDG_RUNTIME_DIR/podman/podman.sock";
   };
+
+  # Machine-local helper scripts. Points at the live checkout (not the store)
+  # so edits to scripts take effect without a rebuild.
+  home.sessionPath = [ "${config.home.flakePath}/machines/dev1/shell" ];
 
   # Nicely reload system units when changing configs
   systemd.user.startServices = "sd-switch";
